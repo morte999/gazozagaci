@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Gazoz Ağacı | Muhasebeciler için sade defter programı</title>
+<meta name="description" content="Gazoz Ağacı: yevmiye fişi, hesap planı ve mizan işlerini sadeleştiren, demo aşamasındaki muhasebe programı.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314233c'/%3E%3Cpath d='M32 12v40M32 30l-12-10M32 38l12-10' stroke='%23fff' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{
+  --lacivert:#14233c; --kagit:#f3f5f8; --beyaz:#fff; --gri:#59636f; --cizgi:#d5dae1; --vurgu:#14233c; --vurgu-yazi:#fff;
+  --serif:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--lacivert:#e8edf5; --kagit:#0e1624; --beyaz:#16213a; --gri:#9aa6b6; --cizgi:#2b3955; --vurgu:#e8edf5; --vurgu-yazi:#0e1624}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--kagit);color:var(--lacivert);font:17px/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+.sar{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{border-bottom:1px solid var(--cizgi)}
+header .sar{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;padding-bottom:1rem}
+.marka{font:700 1.15rem var(--serif);text-decoration:none;letter-spacing:.01em}
+.dugme{display:inline-block;background:var(--vurgu);color:var(--vurgu-yazi);padding:.6rem 1.25rem;border-radius:4px;font-weight:600;text-decoration:none}
+.dugme:hover{opacity:.88}
+.hero{padding:5rem 0 4.5rem}
+h1{font:700 clamp(2.2rem,5vw,3.4rem)/1.12 var(--serif);margin:0 0 1.1rem;max-width:20ch}
+.hero p{color:var(--gri);max-width:34rem;margin:0 0 1.6rem}
+section{padding:3rem 0;border-top:1px solid var(--cizgi)}
+h2.baslik{font:700 1.6rem/1.25 var(--serif);margin:0 0 1.5rem}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.iki h3{font:600 1.05rem var(--sans);margin:0 0 .7rem}
+.iki ul{margin:0;padding:0;list-style:none}
+.iki li{padding:.55rem 0;border-bottom:1px solid var(--cizgi)}
+.iki li span{display:block;color:var(--gri);font-size:.92rem}
+#yakinda{display:none;background:var(--beyaz);border:1px solid var(--lacivert);border-radius:4px;padding:1.1rem 1.3rem;margin:2rem 0 0}
+#yakinda:target{display:block}
+#yakinda p{margin:0 0 .6rem}
+footer{border-top:1px solid var(--cizgi);padding:2rem 0 3rem;color:var(--gri);font-size:.92rem}
+@media (max-width:760px){
+  .hero{padding:3rem 0}
+  .iki{grid-template-columns:1fr;gap:2rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sar">
+    <a class="marka" href="#">Gazoz Ağacı</a>
+    <a class="dugme" href="#yakinda">Giriş</a>
+  </div>
+</header>
+
+<main class="sar">
+  <div class="hero">
+    <div>
+      <h1>Defter tutmayı sadeleştiren muhasebe programı</h1>
+      <p>Gazoz Ağacı, muhasebecinin her gün yaptığı işleri az tıkla yapmak için yazılıyor. Fişi gir, denge kendiliğinden kontrol edilsin, mizan hazır olsun.</p>
+      <a class="dugme" href="#yakinda">Giriş</a>
+      <div id="yakinda" role="status">
+        <p><strong>Giriş yakında açılacak.</strong> Program şu an demo aşamasında ve herkese açık değil.</p>
+        <a href="#">Kapat</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="baslik">Neler yapıyor, neler gelecek</h2>
+    <div class="iki">
+      <div>
+        <h3>Demoda çalışanlar</h3>
+        <ul>
+          <li>Yevmiye fişi girişi<span>Borç ve alacak dengesi otomatik denetlenir.</span></li>
+          <li>Hesap planı<span>Hesapları kodla ya da adla arayabilirsin.</span></li>
+          <li>Mizan<span>Fişlerden hesap bazında toplamlar çıkar.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Planlananlar</h3>
+        <ul>
+          <li>Defter-i kebir ve cari hesaplar</li>
+          <li>Fatura ve KDV</li>
+          <li>Kasa, banka ve stok</li>
+          <li>Mali tablolar, Excel ve PDF çıktısı</li>
+          <li>Kullanıcı yetkileri</li>
+          <li>e-Fatura ve e-Defter</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="sar">Gazoz Ağacı bir demo çalışmasıdır. Bu sayfada hesap, şifre ya da müşteri verisi bulunmaz.</div>
+</footer>
+</body>
+</html>
